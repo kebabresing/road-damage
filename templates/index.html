@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoadSense — Klasifikasi Kerusakan Jalan &amp; Grad-CAM</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">RS</div>
+        <div>
+          <div class="brand-title">RoadSense</div>
+          <div class="brand-sub">RDD2022 Pavement Inspection &amp; Explainable AI</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Navigasi Utama">
+        <button class="tab-btn active" data-tab="inspect" role="tab" aria-selected="true">
+          Inspeksi &amp; Grad-CAM
+        </button>
+        <button class="tab-btn" data-tab="analytics" role="tab" aria-selected="false">
+          Analisis Model
+        </button>
+        <button class="tab-btn" data-tab="about" role="tab" aria-selected="false">
+          Tentang Proyek
+        </button>
+      </nav>
+
+      <div id="health-pill" class="health-pill health-loading">
+        <span class="dot"></span>
+        <span id="health-text">Memeriksa model...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: INSPEKSI & GRAD-CAM -->
+    <section id="tab-inspect" class="tab-panel active">
+      <div class="inspect-layout">
+        <!-- Left Control Panel -->
+        <aside class="card control-card">
+          <div class="card-header">
+            <h2>Input Citra Jalan</h2>
+            <span class="badge badge-neutral">320 &times; 320 RGB &middot; TTA</span>
+          </div>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Unggah gambar jalan">
+            <input id="file-input" type="file" accept="image/*" hidden />
+            <div id="dropzone-empty" class="dropzone-empty">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <p class="dz-title">Tarik gambar ke sini atau klik untuk memilih</p>
+              <p class="dz-hint">Mendukung JPG, PNG, WEBP (maks. 10 MB)</p>
+            </div>
+            <div id="dropzone-preview" class="dropzone-preview hidden">
+              <img id="preview-img" alt="Pratinjau citra jalan" />
+              <div class="preview-meta">
+                <span id="preview-name">gambar.jpg</span>
+                <button id="clear-btn" type="button" class="link-btn">Ganti</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="block-label">Atau Uji dengan Sampel Test Set</div>
+            <div id="samples-grid" class="samples-grid">
+              <div class="muted-text">Memuat daftar sampel...</div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="block-label">Mode Inferensi Model</div>
+            <div class="segmented" role="group" aria-label="Pilih Model">
+              <button type="button" class="seg-btn active" data-model="compare">Bandingkan Semua</button>
+              <button type="button" class="seg-btn" data-model="efficientnet_v2_s">EfficientNetV2-S</button>
+              <button type="button" class="seg-btn" data-model="resnet50">ResNet50</button>
+              <button type="button" class="seg-btn" data-model="convnext_tiny">ConvNeXt-Tiny</button>
+            </div>
+          </div>
+
+          <button id="analyze-btn" type="button" class="primary-btn" disabled>
+            Analisis Kerusakan
+          </button>
+
+          <div id="alert-box" class="alert hidden" role="alert"></div>
+        </aside>
+
+        <!-- Right Results Panel -->
+        <div class="results-area">
+          <div id="results-toolbar" class="card toolbar-card hidden">
+            <div class="toolbar-row">
+              <div>
+                <div class="toolbar-title">Kontrol Visualisasi Grad-CAM</div>
+                <div class="toolbar-sub">Geser opasitas untuk melihat area fokus aktivasi konvolusi pada kerusakan aspal.</div>
+              </div>
+              <div class="opacity-controls">
+                <div class="quick-views">
+                  <button type="button" class="chip-btn" data-opacity="0">Asli</button>
+                  <button type="button" class="chip-btn active" data-opacity="45">Overlay</button>
+                  <button type="button" class="chip-btn" data-opacity="100">Heatmap</button>
+                </div>
+                <label class="slider-wrap">
+                  <span>Opasitas <strong id="opacity-val">45%</strong></span>
+                  <input id="opacity-slider" type="range" min="0" max="100" value="45" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="consensus-banner" class="consensus-banner hidden"></div>
+
+          <div id="results-placeholder" class="card placeholder-card">
+            <h3>Siap Melakukan Inspeksi Permukaan Jalan</h3>
+            <p>
+              Unggah foto permukaan jalan atau pilih salah satu sampel di sebelah kiri, lalu klik
+              <strong>Analisis Kerusakan</strong> untuk menjalankan klasifikasi dan peta atensi <strong>Grad-CAM</strong>.
+            </p>
+            <div class="class-legend">
+              {% for cname in class_names %}
+              {% set info = class_info[cname] %}
+              <div class="legend-item">
+                <span class="code-tag" style="border-color: {{ info.color }}; color: {{ info.color }};">{{ info.code }}</span>
+                <span>{{ info.label_id }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div id="results-grid" class="results-grid hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANALISIS MODEL -->
+    <section id="tab-analytics" class="tab-panel">
+      <div id="analytics-content">
+        <div class="card placeholder-card">
+          <p class="muted-text">Memuat hasil evaluasi model...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TENTANG PROYEK -->
+    <section id="tab-about" class="tab-panel">
+      <div class="about-grid">
+        <div class="card">
+          <h3>Ringkasan Proyek</h3>
+          <p>
+            <strong>RoadSense</strong> adalah aplikasi AI berbasis web untuk klasifikasi otomatis jenis kerusakan
+            permukaan jalan menggunakan perbandingan tiga arsitektur Deep Learning:
+            <strong>EfficientNetV2-S</strong>, <strong>ResNet50</strong>, dan <strong>ConvNeXt-Tiny</strong>
+            disertai <strong>Test-Time Augmentation (TTA)</strong> serta <strong>3-Model Soft-Voting Ensemble</strong>,
+            dan visualisasi <strong>Grad-CAM (Gradient-weighted Class Activation Mapping)</strong>.
+          </p>
+          <h4>Metodologi &amp; Pencegahan Data Leakage</h4>
+          <ul class="clean-list">
+            <li>Sumber dataset: <strong>RDD2022</strong> (Kaggle <code>aliabdelmenam/rdd-2022</code>, disaring khusus citra <em>street-level</em> dengan mengecualikan foto udara drone) diperkaya data lubang jalan nyata dari <code>atulyakumar98/pothole-detection-dataset</code>.</li>
+            <li>Konversi deteksi ke klasifikasi: setiap kotak kerusakan (<code>&ge; 48&times;48 px</code>) dipotong dengan padding konteks 40% setelah pengacakan deterministik antar-negara, ditambah sampel permukaan jalan utuh (<code>Normal</code>).</li>
+            <li>Pembagian <code>train / val / test</code> dipertahankan ketat pada <strong>level foto asli</strong> sehingga potongan dari foto yang sama tidak pernah tercampur lintas split.</li>
+            <li>Ketidakseimbangan kelas ditangani dengan <em>inverse-frequency class weights</em>, <em>label smoothing</em>, evaluasi berbasis <strong>Macro F1-Score</strong>, <strong>Test-Time Augmentation (TTA)</strong>, serta mode <strong>Soft-Voting Ensemble</strong> gabungan EfficientNetV2-S, ResNet50, dan ConvNeXt-Tiny.</li>
+          </ul>
+          <p class="note-box">
+            Catatan cakupan geografis: dataset RDD2022 berasal dari Jepang, India, Ceko, Norwegia, Amerika Serikat, dan Tiongkok.
+            Performa pada foto jalan lokal di Indonesia dapat bervariasi karena perbedaan tekstur aspal dan pencahayaan.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Taksonomi 5 Kelas Target</h3>
+          <div class="taxonomy-list">
+            {% for cname in class_names %}
+            {% set info = class_info[cname] %}
+            <div class="taxonomy-item">
+              <div class="taxonomy-head">
+                <span class="code-tag" style="border-color: {{ info.color }}; color: {{ info.color }};">{{ info.code }}</span>
+                <strong>{{ info.label_id }}</strong>
+                <span class="muted-text">({{ info.label_en }})</span>
+                <span class="sev-pill sev-{{ info.severity_level }}">{{ info.severity }}</span>
+              </div>
+              <p>{{ info.description }}</p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

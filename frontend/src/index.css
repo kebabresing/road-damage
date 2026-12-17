@@ -1,0 +1,302 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --surface-canvas: #050914;
+    --surface-panel: rgba(14, 22, 38, 0.56);
+    --surface-elevated: rgba(18, 29, 50, 0.62);
+    --border-subtle: rgba(255, 255, 255, 0.16);
+    --accent-blue: #2563eb;
+    --accent-blue-bright: #60a5fa;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-canvas);
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    background-color: var(--surface-canvas);
+    color: #f3f5f8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(37, 99, 235, 0.36);
+    color: #ffffff;
+  }
+
+  button,
+  a,
+  [role="button"],
+  input[type="range"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(59, 130, 246, 0.18);
+  }
+}
+
+/* Pure monochrome dark canvas matching liquidglass.onemorethink.dev/docs/sweep */
+.ambient-backdrop {
+  background-color: #09090b;
+  background-image: linear-gradient(180deg, #0a0a0c 0%, #09090b 100%);
+}
+
+/* Clean matte monochrome card surface with crisp hairline border */
+.glass-surface {
+  position: relative;
+  background: #111113;
+  border-color: rgba(255, 255, 255, 0.085);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Floating top monochrome dock bar */
+.glass-dock {
+  position: relative;
+  background: rgba(17, 17, 19, 0.92);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Subtle recessed inner tile inside monochrome cards */
+.glass-tile {
+  background: #161618;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Radial architectural micro-grid (inspired by liquidglass.onemorethink.dev/docs/sweep Preview canvas) */
+.sweep-grid-canvas {
+  background-color: #111113;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.045) 0%, transparent 62%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  background-position: center center;
+}
+
+/* Fullscreen welcome stage radial micro-grid with soft breathing vignette */
+.welcome-grid-bg {
+  background-color: #09090b;
+  background-image:
+    radial-gradient(680px 420px at 50% 44%, rgba(59, 130, 246, 0.11), transparent 72%),
+    radial-gradient(960px 640px at 50% 50%, rgba(255, 255, 255, 0.03), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  background-position: center center;
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 48%, #000 55%, rgba(0, 0, 0, 0.35) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 48%, #000 55%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+@keyframes welcome-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.welcome-stagger {
+  animation: welcome-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Monochrome clear Liquid Glass pill button (Copy page / Perbesar / Detail / Buka Kaggle) */
+.glass-btn-clear {
+  position: relative;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f4f5;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.glass-btn-clear:hover:not(:disabled) {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+/* Crisp white Liquid Glass pill + droplet surface (Pay now style from /docs/sweep) */
+.glass-btn-white {
+  background: linear-gradient(180deg, #ffffff 0%, #e7e7ea 100%);
+  color: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Active blue selection ring (matching active sidebar item in /docs/sweep) */
+.glass-btn-accent {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(59, 130, 246, 0.85);
+  color: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(59, 130, 246, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Neutral monochrome Liquid Glass active lens pill inside GlassTabs */
+.glass-lens-pill {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+  .glass-surface,
+  .glass-dock {
+    background: #101827;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+
+  .glass-surface,
+  .glass-dock {
+    background: #101827;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 820px) {
+  .desktop-app-shell {
+    height: 100dvh;
+    overflow: hidden;
+    padding-bottom: 0.75rem;
+  }
+
+  .desktop-fit-pane {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .desktop-scroll-pane {
+    height: 100%;
+    overflow-y: auto;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes card-spring-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer-pulse {
+
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-view-in {
+  animation: view-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-in {
+  animation: card-spring-in 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-shimmer {
+  animation: shimmer-pulse 1.6s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-view-in,
+  .animate-card-in,
+  .animate-shimmer,
+  .welcome-stagger {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.git/
+.venv/
+venv/
+env/
+data/
+*.zip
+.ipynb_checkpoints/
+.env
+.DS_Store
+Thumbs.db
+frontend/node_modules/
+frontend/dist/

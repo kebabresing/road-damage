@@ -1,0 +1,78 @@
+{
+  "source": "https://www.kaggle.com/datasets/aliabdelmenam/rdd-2022",
+  "splits": {
+    "train": {
+      "scanned_frames": 25194,
+      "saved_crops": {
+        "D00_longitudinal_crack": 4000,
+        "D10_transverse_crack": 1682,
+        "D20_alligator_crack": 4000,
+        "D40_pothole": 4230,
+        "Normal": 4246
+      },
+      "total_saved": 18158,
+      "countries_seen": {
+        "Czech": 808,
+        "Norway": 4263,
+        "Japan": 6578,
+        "India": 3158,
+        "United": 1853,
+        "China": 1022
+      }
+    },
+    "val": {
+      "scanned_frames": 5409,
+      "saved_crops": {
+        "D00_longitudinal_crack": 750,
+        "D10_transverse_crack": 360,
+        "D20_alligator_crack": 750,
+        "D40_pothole": 799,
+        "Normal": 802
+      },
+      "total_saved": 3461,
+      "countries_seen": {
+        "Norway": 869,
+        "Japan": 1247,
+        "United": 321,
+        "India": 573,
+        "Czech": 151,
+        "China": 199
+      }
+    },
+    "test": {
+      "scanned_frames": 5381,
+      "saved_crops": {
+        "D00_longitudinal_crack": 750,
+        "D10_transverse_crack": 336,
+        "D20_alligator_crack": 750,
+        "D40_pothole": 800,
+        "Normal": 804
+      },
+      "total_saved": 3440,
+      "countries_seen": {
+        "Czech": 167,
+        "Japan": 1212,
+        "Norway": 762,
+        "India": 606,
+        "United": 377,
+        "China": 212
+      }
+    }
+  },
+  "total_saved": 25059,
+  "external_source": "https://www.kaggle.com/datasets/atulyakumar98/pothole-detection-dataset",
+  "external_added": {
+    "train": {
+      "D40_pothole": 230,
+      "Normal": 246
+    },
+    "val": {
+      "D40_pothole": 49,
+      "Normal": 52
+    },
+    "test": {
+      "D40_pothole": 50,
+      "Normal": 54
+    }
+  }
+}

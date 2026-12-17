@@ -1,0 +1,3 @@
+interface CSSStyleDeclaration {
+  boxDecorationBreak?: string;
+}

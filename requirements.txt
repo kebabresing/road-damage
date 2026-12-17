@@ -1,0 +1,11 @@
+# Web & server
+Flask>=3.0.0
+gunicorn>=22.0.0
+
+# Image & numerics (no opencv-python to keep Docker lightweight)
+pillow>=10.2.0
+numpy>=1.26.0
+
+# Deep Learning (in Docker, Dockerfile installs CPU-only torch/torchvision first)
+torch>=2.2.0
+torchvision>=0.17.0

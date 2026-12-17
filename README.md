@@ -1,13 +1,6 @@
----
-title: RoadSense
-emoji: 🛣️
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
----
-
 # RoadSense: Klasifikasi Jenis Kerusakan Jalan Berbasis Web Menggunakan EfficientNetV2-S, ResNet50, dan ConvNeXt-Tiny dengan Explainable AI (Grad-CAM) untuk Inspeksi dan Prioritas Perbaikan Infrastruktur Jalan
+
+**Live Demo Dashboard:** [https://azamriardani--roadsense-web.us-east.modal.run](https://azamriardani--roadsense-web.us-east.modal.run)
 
 ---
 
@@ -66,11 +59,18 @@ Kerusakan perkerasan jalan seperti retak memanjang, retak melintang, retak buaya
 2. Jalankan seluruh sel dari atas ke bawah (tidak memerlukan API key Kaggle karena dataset diunduh langsung melalui `kagglehub`).
 3. Unduh `roadsense_artifacts.zip` di akhir notebook, lalu ekstrak ke root direktori proyek ini.
 
-### C. Deploy ke Hugging Face Spaces (Docker)
+### C. Deploy ke Modal (Serverless Cloud)
 
-1. Buat Space baru di Hugging Face dengan SDK **Docker**.
-2. Push seluruh isi proyek (termasuk `Dockerfile`, `models/*.pth`, `reports/`, dan `static/samples/`).
-3. Container otomatis membangun PyTorch CPU-only dan menjalankan Gunicorn di port `7860`.
+1. Install Modal CLI & login akun Modal:
+   ```bash
+   pip install modal
+   modal setup
+   ```
+2. Deploy aplikasi Flask + PyTorch menggunakan `modal_app.py`:
+   ```bash
+   modal deploy modal_app.py
+   ```
+   *(Container berjalan otomatis pada 2 vCPU / 4 GB RAM dengan scale-to-zero saat idle. `Dockerfile` juga tersedia untuk deployment berbasis container lainnya.)*
 
 ---
 
@@ -142,4 +142,5 @@ Eksperimen **Top-End v3 (`320×320 + TTA`)** dilakukan pada **25.059 gambar real
 
 ## 5. Live Demo Link
 
-- **Live Web App:** `https://huggingface.co/spaces/<username-hf>/roadsense` *(perbarui setelah deploy ke Hugging Face Spaces)*
+- **Live Web App (Dashboard RoadSense):** [https://azamriardani--roadsense-web.us-east.modal.run](https://azamriardani--roadsense-web.us-east.modal.run)
+- **GitHub Repository:** [https://github.com/kebabresing/road-damage](https://github.com/kebabresing/road-damage)

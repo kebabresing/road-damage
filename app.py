@@ -133,6 +133,11 @@ def create_app(models_dir: Path = MODELS_DIR) -> Flask:
 
     @app.route("/favicon.ico", methods=["GET"])
     def favicon():
+        png_icon = ROOT_DIR / "static" / "favicon.png"
+        if png_icon.is_file():
+            resp = send_from_directory(ROOT_DIR / "static", "favicon.png", mimetype="image/png")
+            resp.headers["Cache-Control"] = "public, max-age=604800"
+            return resp
         return Response(
             _FAVICON_SVG,
             mimetype="image/svg+xml",

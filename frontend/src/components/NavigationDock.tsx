@@ -1,5 +1,6 @@
 import { memo, useEffect, useState } from "react";
 
+import roadsenseIcon from "@/assets/roadsense-icon.webp";
 import { AdaptiveGlassTabs } from "@/components/AdaptiveGlass";
 import type { HealthResponse, TabKey } from "@/types/roadsense";
 
@@ -52,12 +53,14 @@ export const NavigationDock = memo(function NavigationDock({
             title="Kembali ke halaman pembuka RoadSense"
             className="group flex min-w-0 cursor-pointer items-center gap-2.5 rounded-xl text-left transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:gap-3"
           >
-            <div
-              translate="no"
-              className="flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-white text-[14px] font-bold tracking-tight text-neutral-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition-transform duration-150 group-hover:scale-[1.03]"
-            >
-              RS
-            </div>
+            <img
+              src={roadsenseIcon}
+              alt="Logo RoadSense"
+              width={36}
+              height={36}
+              decoding="async"
+              className="size-9 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(59,130,246,0.3)] transition-transform duration-150 group-hover:scale-[1.04]"
+            />
             <div className="min-w-0">
               <div
                 translate="no"

@@ -1,5 +1,6 @@
 import { memo, useMemo } from "react";
 
+import roadsenseIcon from "@/assets/roadsense-icon.webp";
 import { AdaptiveGlassActionButton, AdaptiveGlassButton } from "@/components/AdaptiveGlass";
 import type { ClassMeta, HealthResponse } from "@/types/roadsense";
 
@@ -72,12 +73,14 @@ export const WelcomeView = memo(function WelcomeView({
       {/* Minimal Top Bar */}
       <header className="relative z-10 mx-auto flex w-full max-w-[1580px] items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
         <div className="flex items-center gap-2.5">
-          <div
-            translate="no"
-            className="flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-white text-[14px] font-bold tracking-tight text-neutral-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
-          >
-            RS
-          </div>
+          <img
+            src={roadsenseIcon}
+            alt="Logo RoadSense"
+            width={40}
+            height={40}
+            decoding="async"
+            className="size-10 shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(59,130,246,0.35)]"
+          />
           <div>
             <div
               translate="no"

@@ -117,6 +117,31 @@
   animation: welcome-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes welcome-pill-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.welcome-marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.welcome-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: welcome-pill-marquee 18s linear infinite;
+  will-change: transform;
+}
+
+.welcome-marquee-pill:hover .welcome-marquee-track {
+  animation-play-state: paused;
+}
+
 /* Monochrome clear Liquid Glass pill button (Copy page / Perbesar / Detail / Buka Kaggle) */
 .glass-btn-clear {
   position: relative;
@@ -278,8 +303,13 @@
   .animate-view-in,
   .animate-card-in,
   .animate-shimmer,
-  .welcome-stagger {
+  .welcome-stagger,
+  .welcome-marquee-track {
     animation: none !important;
+  }
+
+  .welcome-marquee-dup {
+    display: none !important;
   }
 }
 

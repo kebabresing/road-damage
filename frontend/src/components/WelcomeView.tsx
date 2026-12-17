@@ -128,14 +128,52 @@ export const WelcomeView = memo(function WelcomeView({
         className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-5 py-10 text-center"
       >
         <div
-          className="welcome-stagger inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-[12.5px] font-medium text-blue-300"
+          className="welcome-stagger welcome-marquee-pill inline-flex w-[min(420px,calc(100vw-2.5rem))] items-center overflow-hidden rounded-full border border-blue-500/30 bg-blue-500/10 py-1 text-[12.5px] font-medium text-blue-300"
           style={{ animationDelay: "40ms" }}
         >
-          <span>UAP Machine Learning</span>
-          <span aria-hidden="true" className="text-blue-400/50">
-            &middot;
-          </span>
-          <span translate="no">RDD2022 &amp; Grad-CAM</span>
+          <div className="welcome-marquee-mask w-full overflow-hidden">
+            <div className="welcome-marquee-track">
+              <div className="flex shrink-0 items-center gap-2.5 pr-2.5 whitespace-nowrap">
+                <span>UAP Machine Learning</span>
+                <span aria-hidden="true" className="text-blue-400/50">
+                  &middot;
+                </span>
+                <span translate="no">RDD2022 &amp; Grad-CAM</span>
+                <span aria-hidden="true" className="text-blue-400/50">
+                  &middot;
+                </span>
+                <span translate="no" className="font-semibold text-blue-200">
+                  Akhmad Zamri Ardani
+                </span>
+                <span aria-hidden="true" className="text-blue-400/50">
+                  &middot;
+                </span>
+                <span translate="no" className="font-mono text-[12px] text-blue-200 tabular-nums">
+                  NIM 202310370311406
+                </span>
+                <span aria-hidden="true" className="text-blue-400/50">
+                  &middot;
+                </span>
+              </div>
+              <div
+                aria-hidden="true"
+                className="welcome-marquee-dup flex shrink-0 items-center gap-2.5 pr-2.5 whitespace-nowrap"
+              >
+                <span>UAP Machine Learning</span>
+                <span className="text-blue-400/50">&middot;</span>
+                <span translate="no">RDD2022 &amp; Grad-CAM</span>
+                <span className="text-blue-400/50">&middot;</span>
+                <span translate="no" className="font-semibold text-blue-200">
+                  Akhmad Zamri Ardani
+                </span>
+                <span className="text-blue-400/50">&middot;</span>
+                <span translate="no" className="font-mono text-[12px] text-blue-200 tabular-nums">
+                  NIM 202310370311406
+                </span>
+                <span className="text-blue-400/50">&middot;</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <h1
